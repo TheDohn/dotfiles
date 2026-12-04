@@ -1,4 +1,7 @@
-#NOTE: 09-16-2026 for now I am manually syncing the file in my dotfiles/ and the one in $CONDA_ROOT/.condarc 
+# -*- mode: sh -*- Emacs mode
+
+
+#NOTE: 09-16-2026 for now I am manually syncing the file in my dotfiles/ and the one in $CONDA_ROOT/.condarc
 # to keep the latter from overwriting the former
 # let's see how that goes for awhile
 # after that I can fitgure out some symlinks to make this work more elegantly

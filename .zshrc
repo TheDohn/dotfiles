@@ -4,6 +4,25 @@
 # for gitu
 export GIT_EDITOR=vim
 
+
+# for superfile
+# but I removed this b/c I am not using that currently
+# EDITOR=vim
+
+# Yazi: exit to current working directory
+# https://yazi-rs.github.io/docs/quick-start/
+# y to open yazi
+# q to quit
+# Q to quit to current working directory
+function y() {
+    local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+    command rm -f -- "$tmp"
+}
+
+
 export STARSHIP_CONFIG=~/.starship/starship.toml
 
 # trying this for Python at the command line
@@ -68,6 +87,9 @@ autoload -U compinit && compinit
 #if [ $(hostname) = 'MacBook-Pro' ]; then # this got changed when I updated to Ventura OS
 #if [ $(hostname) = "Don's-MacBook-Pro" ]; then 2021 M1 work machine
 # M3 work machine
+# TODO: hostname is not actually set by the machine objectively and can be set by the network
+# (like the whole 'Mac.lan' thing @ Joyce's house) so I need to find a more objective way to decide what machine this is running on
+# although maybe I can get rid of this now if this is mostly pointing at my .emacs_configs/ dir, which is set by my dotfiles?
 if [ $(hostname) = "Dons-MacBook-Pro-NEW-06082026.local" ]; then
     source /Users/donbunk/local_dotfiles/.local_zshrc
     #    #TODO get this working on my local machine

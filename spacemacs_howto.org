@@ -184,6 +184,19 @@ this shows a very useful view of where a function or class is used
 
 still not sure if any of this is the best way to do this
 
+** Jedi
+
+I use Jedi for autocomplete in Python
+
+*you need to install Jedi into the conda/python env to use it!*
+
+In the future I may want to set these to point Jedi to a common env:
+
+(setq jedi:environment-root "python3.13")
+(setq jedi:server-args '("--virtual-env" "/path/to/venv-3.13"))
+or this
+jedi:environment-virtualenv
+
 * debugging
 
 ** DAP mode

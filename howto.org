@@ -269,6 +269,12 @@ pudb also works
 $ python.<version> -m venv <env name>
 
 $ activate <path to env>
++ Actually I think the above is wrong.
+It should be:
+$ source <path to activate>
+for example, for some repo:
+$ source .venv/bin/activate
+
 
 ** pyenv
 
