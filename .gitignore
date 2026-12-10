@@ -6,4 +6,4 @@ misc_old/*
 *.png
 
 # ignore cursor for now
-.cursor/*
+.cursor/
