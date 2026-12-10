@@ -1,3 +1,5 @@
+# skip these when creating symbolic links
+
 \.git
 .*.org
 README.md

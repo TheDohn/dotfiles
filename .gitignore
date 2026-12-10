@@ -4,3 +4,6 @@ misc_old/*
 .spacemacs_minimal_for_testing
 
 *.png
+
+# ignore cursor for now
+.cursor/*
