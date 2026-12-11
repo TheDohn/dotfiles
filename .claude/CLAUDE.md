@@ -10,7 +10,7 @@
 - Don't apologize, just let me know if you think you made a mistake
 - Avoid using the 'memory' files in ~/.claude/projects/.../memory/MEMORY.md as I don't have much visibility into this.
      - If you think there is a gap for what otherwise would go into that file(s) alert me so I can put it into this file, or a project-specific AGENT.md
-
+- Do not dynamically create variable names. This makes debugging impossible.
 
 # General code conventions
 
@@ -22,20 +22,13 @@
 - New lines are okay, but don't leave any trailing whitespace
 - If you see me adopting and further investing in bad practices or perpetuating anti-patterns in the code base please warn me
 - Do not wrap new code in try/except blocks that log a warning and fall back to a default value, unless the user explicitly asks for that tolerance.
-     - Default to letting exceptions propagate and halt the code execution and I will address how to handle errors later
-- Do not set default values in the code unless the user specifically asks for it.
-     - For example, in a python dictionary, do not set default values with the .get() method
-- If you sense that I am asking to go in a direction that is about to incur a lot of code debt or complexity, please alert me. This can take the form of:
-     - Large changes to a code base that risk breaking thing in subtle or non-obvious ways
-     - Creating unmaintainable code
-     - Large changes that could be addressed (or mostly addressed) by simpler changes
-
-# Python specific conventions
-
-- If you cannot find a Python executable in the PATH, let me know, and DO NOT create a new python environment. I probably need to activate a Conda environment for you.
+     -  NOT create a new python environment. I probably need to activate a Conda environment for you.
 - Use dataclasses for "data-holding classes"
 - Add type hints wherever possible
 - Use NumPy/SciPy Style docstring style
+- If we are collaborating in an application with a frontend (Javascript, Typescript, D3 etc) and a backend (Python, databse etc.)
+     make sure we are fully aligned what goes where (so we don't end up with functionality in the front end that should be in the backend etc.)
+
 
 # R Conventions
 

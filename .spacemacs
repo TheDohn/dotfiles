@@ -242,7 +242,8 @@ This function should only modify configuration layer settings."
                                       )
 
    ;; A list of packages that cannot be updated.
-   dotspacemacs-frozen-packages '()
+   ;; evil-snipe was updated ~ 2026-12-03 and breaks magit, so trying to freeze this
+   dotspacemacs-frozen-packages '(evil-snipe)
 
    ;; A list of packages that will not be installed and loaded.
    dotspacemacs-excluded-packages '()
@@ -716,6 +717,40 @@ configuration.
 It is mostly for variables that should be set before packages are loaded.
 If you are unsure, try setting them in `dotspacemacs/user-config' first."
 
+     ;; actually this mode is already enabled, something else is blocking it
+     ;; Outshine mode (code folding) stopped working in ess-r-mode
+     ;; (add-hook 'ess-r-mode #'outshine-minor-mode)
+
+     ;; I put this here b/c it didn't seem to effect startup when I put it in dotspacemacs/user-config
+     ;; Turn off any automatic Python environment management
+     ;; Otherwise this seems to set cross-project ENV VARs like VIRTUAL_ENV
+     ;; and generally confuse me how & where the Python env was set
+     (setq python-auto-set-local-pyenv-version nil)
+     (setq python-auto-set-local-pyvenv-virtualenv nil)
+     (setq pyvenv-tracking-mode nil)
+     (setq pyvenv-workon nil)
+
+
+  ;; ;; I believe this is the second part of managing company-backends in python specifically as per:
+  ;; (add-hook 'python-mode-hook
+  ;;           (lambda ()
+  ;;             ;; CURRENT WORKING VERSION
+  ;;             (setq-local company-backends '((company-jedi company-files company-capf  :with company-yasnippet)))
+  ;;             ))
+  ;;              ;; this version worked for a while:
+  ;;             ;; (setq-local company-backends '((company-jedi company-capf company-files :with company-yasnippet)))))
+  ;;             ;; trying to move company-files sooner so it works better, that works fine too
+  ;;             ;; (setq-local company-backends '((company-jedi company-files company-capf  :with company-yasnippet)))))
+  ;;             ;; (setq-local company-backends '(company-jedi company-files company-capf :with company-yasnippet))
+  ;;             ;; probably an old version:
+  ;;             ;; (setq-local company-backends '((company-anaconda company-capf company-files :with company-yasnippet)))))
+  ;;             ;; trying this: this worked worse
+  ;;             ;; (setq-local company-backends '((company-files )))))
+  ;;             ;; (setq-local company-backends '(()))))
+  ;;             ;;  incrementally adding things back in
+  ;;             ;; (setq-local company-backends '(()))))
+
+
   ;; I got rid of this b/c it changes the org clock too
   ;; make bold org text red
   ;; https://emacs.stackexchange.com/questions/5889/how-to-highlight-text-permanently-in-org-mode/5892#5892
@@ -943,6 +978,48 @@ configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
 
+
+  ;; ;; Second part of setting company-backends manually for python-mode
+  ;; ;; I believe this is the second part of managing company-backends in python specifically as per:
+  ;; (add-hook 'python-mode-hook
+  ;;           (lambda ()
+  ;;             ;; CURRENT WORKING VERSION
+  ;;             (setq-local company-backends '((company-jedi company-files company-capf  :with company-yasnippet)))
+  ;;             ))
+
+
+  ;; ;; Second part of setting company-backends manually for python-mode
+  (add-hook 'python-mode-hook
+            (lambda ()
+            ;; CURRENT WORKING VERSION
+            (setq-local company-backends '(:separate company-jedi company-files company-capf company-yasnippet))
+          )
+   )
+
+     ;; I have a lot of large HTML files in web mode is time consuming and can lock up
+     ;; So use fundamental-mode by default, then I can always switch to web-mode if I want for an individual file
+     ;; I may come back to this in the future
+     (add-to-list 'auto-mode-alist '("\\.html?\\'" . fundamental-mode))
+
+     ;; I believe this is the second part of managing company-backends in python specifically as per:
+     ;; this is a little weird b/c jedi is only for Python and I am putting it first here, but it shouldn't cause any harm
+     ;; (setq company-backends '(company-jedi company-files company-capf :with company-yasnippet))
+     ;; trying to get yasnippet to work in Python mode
+     ;; (setq company-backends '(company-jedi company-files company-capf :separate :with company-yasnippet))
+
+     ;; set the jedi env to something I can control
+     ;; otherwise it typically defaults to some brew installation in the PATH or some virtual env I am currently pointed at
+     (setq jedi:environment-root "/opt/homebrew/Caskroom/miniconda/base/envs/jedi")
+
+     ;; Bumping this further up the config
+     ;; ;; Turn off any automatic Python environment management
+     ;; ;; Otherwise this seems to set cross-project ENV VARs like VIRTUAL_ENV
+     ;; ;; and generally confuse me how & where the Python env was set
+     ;; (setq python-auto-set-local-pyenv-version nil)
+     ;; (setq python-auto-set-local-pyvenv-virtualenv nil)
+     ;; (setq pyvenv-tracking-mode nil)
+     ;; (setq pyvenv-workon nil)
+
   ;; ;; didn't work
   ;; ;; attempt to stop minibuffer from adding '\' to '/' in directory completions
   ;; ;; (setq comint-completion-addsuffix '("/" . " "))
@@ -1051,21 +1128,13 @@ before packages are loaded."
 
   ;; NOTE: I can't seem to reset this by reloading my dotfile. I need to restart Emacs
   ;; second part to setting company-backends in Python specifically
-  (add-hook 'python-mode-hook
-            (lambda ()
-              ;; this version worked for a while:
-              ;; (setq-local company-backends '((company-jedi company-capf company-files :with company-yasnippet)))))
-              ;; trying to move company-files sooner so it works better, that works fine too
-              ;; (setq-local company-backends '((company-jedi company-files company-capf  :with company-yasnippet)))))
-              ;; CURRENT WORKING VERSION
-              (setq-local company-backends '((company-files company-jedi company-capf  :with company-yasnippet)))))
-              ;; probably an old version:
-              ;; (setq-local company-backends '((company-anaconda company-capf company-files :with company-yasnippet)))))
-              ;; trying this: this worked worse
-              ;; (setq-local company-backends '((company-files )))))
-              ;; (setq-local company-backends '(()))))
-              ;;  incrementally adding things back in
-              ;; (setq-local company-backends '(()))))
+
+  ;; This never really worked so I switched to setting company-backends further up generally
+  ;; (add-hook 'python-mode-hook
+  ;;           (lambda ()
+  ;;             (setq-local company-backends '((company-files company-jedi company-capf  :with company-yasnippet)))))
+
+
 
 
 
