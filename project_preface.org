@@ -2,6 +2,7 @@
 
 * General considerations
 
+- *NEVER EVER EDIT MY INSTRUCTIONS HERE* You can add to them if you need to, or move a 'TODO' to 'DONE.
 - As you complete phases, change that phase's status tag from [TODO] to [DONE]
 - As you work on new sections, *ignore anything marked DONE or WON'T FIX or WIP INSTRUCTIONS*
   - This means: do not cite a [DONE] phase's clarifications as a

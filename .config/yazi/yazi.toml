@@ -2,4 +2,10 @@
 [mgr]
 show_hidden = true
 
+[preview]
+# these are the max values I can assign for a 'u16' unsigned integer and I can't get the preview any bigger
+max_height = 65535
+max_width  = 65535
 
+[tasks]
+image_bound = [65535, 65535]
