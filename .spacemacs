@@ -243,7 +243,7 @@ This function should only modify configuration layer settings."
 
    ;; A list of packages that cannot be updated.
    ;; evil-snipe was updated ~ 2026-12-03 and breaks magit, so trying to freeze this
-   dotspacemacs-frozen-packages '(evil-snipe)
+   ;; dotspacemacs-frozen-packages '(evil-snipe)
 
    ;; A list of packages that will not be installed and loaded.
    dotspacemacs-excluded-packages '()
